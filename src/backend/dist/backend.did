@@ -1,0 +1,160 @@
+type UserRole = 
+ variant {
+   Driver;
+   Rider;
+ };
+type UserProfilePublic = 
+ record {
+   createdAt: Timestamp;
+   id: UserId;
+   name: text;
+   phone: text;
+   profilePicUrl: opt text;
+   role: UserRole;
+ };
+type UserId = principal;
+type UpdateDriverLocationRequest = 
+ record {
+   lat: float64;
+   lng: float64;
+ };
+type Timestamp = int;
+type RideType = 
+ variant {
+   ACCab;
+   Auto;
+   Bike;
+   Premium;
+ };
+type RideStatus = 
+ variant {
+   Accepted;
+   Cancelled;
+   Completed;
+   InProgress;
+   Requested;
+ };
+type RidePublic = 
+ record {
+   acceptedAt: opt Timestamp;
+   actualFare: opt float64;
+   completedAt: opt Timestamp;
+   createdAt: Timestamp;
+   driverId: opt UserId;
+   dropoffAddress: text;
+   dropoffLat: float64;
+   dropoffLng: float64;
+   fareEstimate: float64;
+   id: RideId;
+   paymentMethod: PaymentMethod;
+   paymentStatus: PaymentStatus;
+   pickupAddress: text;
+   pickupLat: float64;
+   pickupLng: float64;
+   rideType: RideType;
+   riderId: UserId;
+   status: RideStatus;
+   stripePaymentIntentId: opt text;
+ };
+type RideId = nat;
+type RegisterUserRequest = 
+ record {
+   name: text;
+   phone: text;
+   role: UserRole;
+ };
+type RegisterDriverRequest = 
+ record {
+   name: text;
+   phone: text;
+   vehicleColor: text;
+   vehicleModel: text;
+   vehiclePlate: text;
+   vehicleType: RideType;
+ };
+type PaymentStatus = 
+ variant {
+   Confirmed;
+   Failed;
+   Pending;
+ };
+type PaymentMethod = 
+ variant {
+   Cash;
+   Stripe;
+ };
+type FareEstimateResponse = 
+ record {
+   estimatedDistanceKm: float64;
+   estimatedDurationMinutes: nat;
+   estimatedFare: float64;
+   rideType: RideType;
+ };
+type FareEstimateRequest = 
+ record {
+   dropoffLat: float64;
+   dropoffLng: float64;
+   pickupLat: float64;
+   pickupLng: float64;
+   rideType: RideType;
+ };
+type EarningsSummary = 
+ record {
+   thisWeek: float64;
+   today: float64;
+   total: float64;
+   totalTrips: nat;
+ };
+type DriverProfilePublic = 
+ record {
+   extension: DriverExtensionPublic;
+   profile: UserProfilePublic;
+ };
+type DriverExtensionPublic = 
+ record {
+   currentLat: opt float64;
+   currentLng: opt float64;
+   isOnline: bool;
+   rating: float64;
+   ratingCount: nat;
+   totalEarnings: float64;
+   totalTrips: nat;
+   vehicleColor: text;
+   vehicleModel: text;
+   vehiclePlate: text;
+   vehicleType: RideType;
+ };
+type CreateRideRequest = 
+ record {
+   dropoffAddress: text;
+   dropoffLat: float64;
+   dropoffLng: float64;
+   fareEstimate: float64;
+   paymentMethod: PaymentMethod;
+   pickupAddress: text;
+   pickupLat: float64;
+   pickupLng: float64;
+   rideType: RideType;
+ };
+service : {
+  acceptRide: (rideId: RideId) -> (RidePublic);
+  cancelRide: (rideId: RideId) -> (RidePublic);
+  completeRide: (rideId: RideId, actualFare: float64) -> (RidePublic);
+  estimateFare: (req: FareEstimateRequest) -> (FareEstimateResponse) query;
+  getAvailableRides: () -> (vec RidePublic) query;
+  getDriverEarnings: () -> (EarningsSummary) query;
+  getDriverHistory: () -> (vec RidePublic) query;
+  getMyProfile: () -> (opt DriverProfilePublic) query;
+  getOnlineDrivers: () -> (vec DriverProfilePublic) query;
+  getRide: (rideId: RideId) -> (opt RidePublic) query;
+  getRiderHistory: () -> (vec RidePublic) query;
+  getStripePaymentStatus: (rideId: RideId) -> (PaymentStatus) query;
+  recordPayment: (rideId: RideId, paymentIntentId: text) -> ();
+  registerDriver: (req: RegisterDriverRequest) -> (UserProfilePublic);
+  registerUser: (req: RegisterUserRequest) -> (UserProfilePublic);
+  rejectRide: (rideId: RideId) -> ();
+  requestRide: (req: CreateRideRequest) -> (RidePublic);
+  setDriverOnlineStatus: (isOnline: bool) -> ();
+  startRide: (rideId: RideId) -> (RidePublic);
+  updateDriverLocation: (req: UpdateDriverLocationRequest) -> ();
+}

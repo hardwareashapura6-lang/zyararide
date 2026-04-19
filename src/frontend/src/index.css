@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Space Grotesk", sans-serif;
+    --font-body: "DM Sans", sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+    --radius: 0.75rem;
+
+    /* Off-white page background */
+    --background: 0.97 0 0;
+    --foreground: 0.1 0 0;
+
+    /* Pure white cards */
+    --card: 1 0 0;
+    --card-foreground: 0.1 0 0;
+
+    --popover: 1 0 0;
+    --popover-foreground: 0.1 0 0;
+
+    /* Blue primary — #2563EB */
+    --primary: 0.525 0.154 258;
+    --primary-foreground: 1 0 0;
+
+    /* Dark secondary for text */
+    --secondary: 0.15 0 0;
+    --secondary-foreground: 0.97 0 0;
+
+    /* Light blue-gray muted */
+    --muted: 0.93 0.015 264;
+    --muted-foreground: 0.45 0 0;
+
+    /* Blue accent same as primary */
+    --accent: 0.525 0.154 258;
+    --accent-foreground: 1 0 0;
+
+    --destructive: 0.58 0.195 29;
+    --destructive-foreground: 1 0 0;
+
+    /* Very subtle borders */
+    --border: 0.9 0.01 264;
+    --input: 0.95 0.01 264;
+    --ring: 0.525 0.154 258;
+
+    --chart-1: 0.525 0.154 258;
+    --chart-2: 0.58 0.195 29;
+    --chart-3: 0.58 0.155 145;
+    --chart-4: 0.7 0.125 80;
+    --chart-5: 0.75 0.085 180;
+
+    --sidebar: 0.97 0 0;
+    --sidebar-foreground: 0.1 0 0;
+    --sidebar-primary: 0.525 0.154 258;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.93 0.015 264;
+    --sidebar-accent-foreground: 0.45 0 0;
+    --sidebar-border: 0.9 0.01 264;
+    --sidebar-ring: 0.525 0.154 258;
+  }
+
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display;
+  }
+}
+
+/* ── Google Fonts fallback via system fonts ──────────────────────────────── */
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/assets/fonts/SpaceGrotesk.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("/assets/fonts/DMSans.woff2") format("woff2");
+  font-display: swap;
+}
+
+/* ── Utility classes ─────────────────────────────────────────────────────── */
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Primary CTA button — matches screenshot blue pill */
+  .btn-primary {
+    @apply bg-primary text-primary-foreground font-semibold px-6 py-4 rounded-xl
+           hover:bg-primary/90 active:scale-[0.98] transition-smooth shadow-sm
+           w-full text-center text-base;
+  }
+
+  .btn-secondary {
+    @apply bg-card text-foreground border border-border font-semibold px-6 py-4
+           rounded-xl hover:bg-muted/30 active:scale-[0.98] transition-smooth w-full text-center;
+  }
+
+  /* Elevated card — white with subtle shadow */
+  .card-elevated {
+    @apply bg-card border border-border rounded-xl shadow-sm;
+  }
+
+  /* Bottom sheet — rounded-t-3xl, white background */
+  .bottom-sheet {
+    @apply bg-card rounded-t-3xl shadow-2xl;
+  }
+
+  /* Ride option card grid item */
+  .ride-option-card {
+    @apply bg-card border-2 border-border rounded-xl transition-smooth p-3 cursor-pointer
+           hover:border-primary/40 active:scale-[0.97];
+  }
+
+  .ride-option-card-selected {
+    @apply border-primary bg-primary/5;
+  }
+
+  /* Typography helpers */
+  .heading-h1 {
+    @apply text-2xl font-bold text-foreground font-display;
+  }
+
+  .heading-h2 {
+    @apply text-xl font-semibold text-foreground font-display;
+  }
+
+  .text-subtitle {
+    @apply text-sm text-muted-foreground;
+  }
+
+  /* Location input row */
+  .location-input-row {
+    @apply flex items-start gap-3 py-3;
+  }
+
+  /* Status badge */
+  .status-badge {
+    @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-medium;
+  }
+
+  /* Map locate button */
+  .map-locate-btn {
+    @apply absolute bottom-4 right-4 z-[500] w-10 h-10 bg-card rounded-full
+           shadow-md flex items-center justify-center border border-border
+           hover:bg-muted/50 transition-smooth cursor-pointer;
+  }
+}

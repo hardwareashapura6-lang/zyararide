@@ -1,0 +1,87 @@
+// Version: 1.0.0
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type DriverExtension__215558661 =
+  {
+    var currentLat : ?Float;
+    var currentLng : ?Float;
+    var isOnline : Bool;
+    var rating : Float;
+    var ratingCount : Nat;
+    var totalEarnings : Float;
+    var totalTrips : Nat;
+    var vehicleColor : Text;
+    var vehicleModel : Text;
+    var vehiclePlate : Text;
+    var vehicleType : RideType__819431463
+  };
+type Int__270357528 = Int__616954475;
+type Int__616954475 = Int;
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type PaymentMethod__46913440 = {#Cash; #Stripe};
+type PaymentStatus__1050999476 = {#Confirmed; #Failed; #Pending};
+type RideId__497358404 = Nat;
+type RideStatus__433751273 =
+  {#Accepted; #Cancelled; #Completed; #InProgress; #Requested};
+type RideType__819431463 = {#ACCab; #Auto; #Bike; #Premium};
+type Ride__792755748 =
+  {
+    var acceptedAt : ?Timestamp__301639476;
+    var actualFare : ?Float;
+    var completedAt : ?Timestamp__301639476;
+    createdAt : Timestamp__301639476;
+    var driverId : ?UserId__158757552;
+    dropoffAddress : Text;
+    dropoffLat : Float;
+    dropoffLng : Float;
+    fareEstimate : Float;
+    id : RideId__497358404;
+    paymentMethod : PaymentMethod__46913440;
+    var paymentStatus : PaymentStatus__1050999476;
+    pickupAddress : Text;
+    pickupLat : Float;
+    pickupLng : Float;
+    rideType : RideType__819431463;
+    riderId : UserId__158757552;
+    var status : RideStatus__433751273;
+    var stripePaymentIntentId : ?Text
+  };
+type Ride__836059352 = Ride__792755748;
+type Time__796480547 = Int__270357528;
+type Time__900049286 = Time__796480547;
+type Timestamp__301639476 = Time__900049286;
+type UserId__158757552 = Principal;
+type UserProfile__277265826 =
+  {
+    createdAt : Timestamp__301639476;
+    id : UserId__158757552;
+    var name : Text;
+    var phone : Text;
+    var profilePicUrl : ?Text;
+    role : UserRole__41952412
+  };
+type UserRole__41952412 = {#Driver; #Rider};
+actor {
+  stable driverExtensions :
+    {
+      var root : Node__46230540<UserId__158757552, DriverExtension__215558661>;
+      var size : Nat__490723111
+    };
+  stable nextRideIdRef : [var Nat];
+  stable rides :
+    {
+      var root : Node__46230540<RideId__497358404, Ride__836059352>;
+      var size : Nat__490723111
+    };
+  stable users :
+    {
+      var root : Node__46230540<UserId__158757552, UserProfile__277265826>;
+      var size : Nat__490723111
+    }
+};

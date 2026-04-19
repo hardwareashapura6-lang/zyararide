@@ -1,0 +1,25 @@
+{
+  "overview": "ZyaraRide is a production-grade mobile ride-booking app with separate flows for riders and drivers. It features real GPS maps, Stripe payments, Internet Identity authentication, and a live ride-matching system — all built to scale for up to 1,000 users and drivers.",
+  "features": [
+    "Rider booking flow with real GPS location picker and Leaflet.js maps",
+    "Driver dashboard with live location, online toggle, and ride request queue",
+    "Ride request accept/decline with fare and distance details",
+    "Active navigation screen for drivers with arrival and completion controls",
+    "Stripe payment integration with trip receipt and fare breakdown",
+    "Internet Identity login with separate Rider and Driver role paths",
+    "Real-time ride state machine (requested → accepted → in progress → completed)",
+    "Efficient Motoko backend with stable storage for 1,000+ users and drivers"
+  ],
+  "category": "transportation",
+  "tags": [
+    "ride-hailing",
+    "gps",
+    "stripe",
+    "maps",
+    "mobile",
+    "driver",
+    "booking",
+    "india"
+  ],
+  "last_updated": "2026-04-19T11:52:51.335Z"
+}
